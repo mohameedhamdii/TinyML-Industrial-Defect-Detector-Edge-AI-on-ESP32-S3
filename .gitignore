@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data & trained artifacts (large, regeneratable -- don't commit)
+data/
+runs/
+*.tflite
+*.keras
+*.h5
+
+# Firmware build output
+firmware/build/
+firmware/sdkconfig
+firmware/managed_components/
+firmware/dependencies.lock
+
+# OS cruft
+.DS_Store

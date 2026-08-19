@@ -1,0 +1,8 @@
+tensorflow-cpu>=2.16,<2.20   # tf.lite.Interpreter used in ml/evaluate_tflite.py is deprecated
+                             # starting TF 2.20 in favor of the ai_edge_litert package -- pin
+                             # below that until evaluate_tflite.py is migrated
+tensorflow-model-optimization>=0.8   # QAT fallback only (ml/quantize.py --qat); see the import-order
+                                      # note in that file before adding this to a fresh environment
+scikit-learn>=1.4
+numpy>=1.26
+Pillow>=10.0

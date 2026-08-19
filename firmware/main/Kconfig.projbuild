@@ -1,0 +1,13 @@
+menu "TinyML Defect Detector"
+
+    config ENABLE_TELEMETRY
+        bool "Enable WiFi telemetry (stretch goal, plan §13)"
+        default n
+        help
+            Off by default so the standalone/offline build (plan §2) never
+            links in the WiFi stack or powers the radio. Turn on only if
+            you've implemented a real transport in
+            components/telemetry/telemetry.c -- the checked-in version is a
+            stub that logs locally and sends nothing.
+
+endmenu

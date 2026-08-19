@@ -1,0 +1,38 @@
+# sdkconfig defaults for the XIAO ESP32S3 Sense (§3.1).
+# Applied on first `idf.py set-target esp32s3` / `idf.py build`.
+# Re-run `idf.py menuconfig` if you switch boards -- some of these are
+# XIAO-Sense-specific (octal PSRAM wiring, camera pin map lives in
+# camera_driver.c, not here).
+
+# --- Target ---
+CONFIG_IDF_TARGET="esp32s3"
+
+# --- PSRAM (8 MB octal on the Sense variant, §3.1/§6.4) ---
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+# Reserve room to place the tensor arena in PSRAM if internal SRAM is tight
+# (§6.4) -- decided empirically via testing/arena_sizing_harness.py, not
+# assumed here.
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384
+
+# --- Flash ---
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- Camera (OV2640 via esp32-camera component) ---
+CONFIG_CAMERA_TASK_STACK_SIZE=4096
+
+# --- FreeRTOS (task decomposition per §7.3: 3 tasks + queues) ---
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096
+
+# --- Radios off by default in standalone mode (§2) ---
+# telemetry component gates WiFi/BLE init behind CONFIG_ENABLE_TELEMETRY;
+# leave it unset for the offline-mode build you'd film a demo with.
+# CONFIG_ENABLE_TELEMETRY is NOT set
+
+# --- esp_timer, used for latency instrumentation (§9.4) ---
+CONFIG_ESP_TIMER_TASK_STACK_SIZE=3584
